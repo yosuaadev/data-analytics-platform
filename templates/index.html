@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Analytics Platform</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-chart-network"></i></div>
+            <span>Analytics<span class="text-accent">Core</span></span>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active"><i class="fa-solid fa-gauge-high"></i> Overview</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-chart-pie"></i> Revenue</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-chart-column"></i> Sales</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-table-list"></i> Reports</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-circle-nodes"></i>
+            <span>System Online</span>
+        </div>
+    </aside>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <div class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Data Analytics Platform</h1>
+                <p class="subtitle">Real-time business intelligence dashboard</p>
+            </div>
+            <div class="topbar-actions">
+                <span class="live-dot"></span>
+                <span class="live-text">Live Data</span>
+                <button id="refreshBtn" class="btn-refresh"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+        </header>
+
+        <main class="content">
+
+            <!-- ===== Summary Cards ===== -->
+            <section class="summary-grid" id="summaryCards">
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                    <div>
+                        <p class="summary-label">Total Revenue</p>
+                        <h3 id="sumRevenue" class="summary-value">-</h3>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fa-solid fa-receipt"></i></div>
+                    <div>
+                        <p class="summary-label">Total Orders</p>
+                        <h3 id="sumOrders" class="summary-value">-</h3>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div>
+                        <p class="summary-label">Active Categories</p>
+                        <h3 id="sumCategories" class="summary-value">-</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Charts ===== -->
+            <section class="charts-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Revenue by Product Category</h3>
+                        <i class="fa-solid fa-chart-pie panel-icon"></i>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="categoryPieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Monthly Sales Performance</h3>
+                        <i class="fa-solid fa-chart-column panel-icon"></i>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="monthlyBarChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== KPI Table ===== -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h3>Key Business Intelligence Metrics</h3>
+                    <i class="fa-solid fa-table-list panel-icon"></i>
+                </div>
+                <div class="table-wrapper">
+                    <table class="kpi-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Value</th>
+                                <th>Change</th>
+                                <th>Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kpiTableBody">
+                            <tr><td colspan="4" class="loading-row">Memuat data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
